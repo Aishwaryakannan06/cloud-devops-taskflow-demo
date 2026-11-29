@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow - a clean task management demo">
+  <title>TaskFlow — Cloud Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">T</span><span>taskflow</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Task filters">
+        <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <b id="all-count">0</b></button>
+        <button class="nav-item" data-filter="active"><span>◷</span> Active <b id="active-count">0</b></button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Completed <b id="completed-count">0</b></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo running locally</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Good work starts here.</h1></div>
+        <div class="avatar" title="Demo profile">A</div>
+      </header>
+
+      <section class="welcome-card">
+        <div><p class="eyebrow light">A LITTLE PROGRESS ADDS UP</p><h2>Make today count.</h2><p>Keep your priorities clear and move one task at a time.</p></div>
+        <div class="progress-wrap"><div class="progress-ring"><strong id="progress-percent">0%</strong></div><span>completed</span></div>
+      </section>
+
+      <section class="toolbar">
+        <div><h2 id="list-title">All tasks</h2><p class="muted" id="list-subtitle">Everything you need to get done.</p></div>
+        <input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+      </section>
+
+      <form id="task-form" class="add-form">
+        <input id="task-title" maxlength="90" placeholder="What needs to get done?" required aria-label="Task title">
+        <select id="task-category" aria-label="Category"><option>Study</option><option>Work</option><option>Personal</option></select>
+        <input id="task-date" type="date" aria-label="Due date">
+        <button class="primary-btn" type="submit">＋ Add task</button>
+      </form>
+
+      <div class="task-list" id="task-list" aria-live="polite"></div>
+      <p class="footnote">Your demo tasks are saved in this browser using local storage.</p>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
